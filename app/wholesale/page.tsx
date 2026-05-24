@@ -49,9 +49,9 @@ export default function WholesalePage() {
       <main className="bg-white">
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
-        <section className="pt-24 pb-10 md:pb-16 px-4" style={{ background: "#0C0A09", borderBottom: `3px solid ${GOLD}` }}>
+        <section className="pt-24 pb-10 md:pb-16 px-2 md:px-4" style={{ background: "#000000", borderBottom: `3px solid ${GOLD}` }}>
           <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+            <div className="grid md:grid-cols-[1fr_1.8fr] gap-8 md:gap-10 items-center">
 
               {/* TEXT COLUMN */}
               <div className="text-center md:text-right">
@@ -75,7 +75,7 @@ export default function WholesalePage() {
                     alt="StayOn — אריזה אטומה, אריזה ממותגת והמטען"
                     width={1000} height={667}
                     priority
-                    className="w-[106%] max-w-none h-auto -mx-[3%]"
+                    className="w-[112%] max-w-none h-auto -mx-[6%]"
                   />
                   <div className="grid grid-cols-2 gap-2 w-full mt-4">
                     {["מינימום 100 יח׳", "לוגו מותאם", "אספקה לפי כמות", "תמיכה ישירה"].map((label) => (
@@ -117,7 +117,7 @@ export default function WholesalePage() {
                   alt="StayOn — אריזה אטומה, אריזה ממותגת והמטען"
                   width={1000} height={667}
                   priority
-                  className="w-[128%] max-w-none h-auto md:-ml-10 lg:-ml-16"
+                  className="w-full h-auto md:-ml-2 lg:-ml-6"
                 />
               </AnimateIn>
 
