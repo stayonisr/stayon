@@ -3,14 +3,15 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import QuoteForm from "../components/QuoteForm";
 import { AnimateIn, StaggerContainer, StaggerItem, HoverCard } from "../components/AnimateIn";
+import BrandingMockup from "../components/BrandingMockup";
+import { BUSINESS_TIERS, BRANDING_PER_UNIT, BRANDING_AREA, WHATSAPP, formatILS } from "@/lib/store";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "לעסקים — StayOn | סיטונאות ומיתוג",
-  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. מינימום 100 יחידות, אספקה לפי כמות ומיתוג.",
+  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. 50 יחידות ב-1,000 ₪, 100 יחידות ב-1,900 ₪, מיתוג בתוספת 5 ₪ ליחידה.",
 };
 
-const WHATSAPP = "https://wa.me/972506226569";
 const GOLD = "#a09072";
 
 function Icon({ d, className = "w-8 h-8" }: { d: string | string[]; className?: string }) {
@@ -235,6 +236,70 @@ export default function WholesalePage() {
           </div>
         </section>
 
+        {/* ── PRICING ─────────────────────────────────────────────── */}
+        <section id="pricing" className="py-14 md:py-24 px-5 bg-white" style={{ borderTop: "1px solid rgba(160,144,114,0.15)", scrollMarginTop: 80 }}>
+          <div className="max-w-5xl mx-auto">
+            <AnimateIn variant="fadeUp" className="text-center mb-12">
+              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>Pricing</p>
+              <h2 className="text-[#0C0A09] mb-5" style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
+                מחירים <span className="gold-text">לעסקים</span>
+              </h2>
+              <p className="text-stone-600 font-bold leading-relaxed max-w-2xl mx-auto">
+                ככל שהכמות גדלה — המחיר ליחידה יורד. כל המחירים כוללים מע״מ.
+              </p>
+            </AnimateIn>
+
+            <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+              {BUSINESS_TIERS.map((tier, i) => (
+                <AnimateIn key={tier.units} variant="fadeUp" delay={0.05 + i * 0.07} className="h-full">
+                  <div
+                    className="h-full flex flex-col p-8 bg-white text-center"
+                    style={{
+                      border: i === 1 ? `2px solid ${GOLD}` : "1px solid rgba(160,144,114,0.22)",
+                      borderRadius: 18,
+                      boxShadow: "0 4px 24px rgba(12,10,9,0.05)",
+                    }}
+                  >
+                    {i === 1 && (
+                      <span className="self-center text-[11px] font-black tracking-wider uppercase px-3 py-1 mb-4 text-white" style={{ background: GOLD }}>
+                        המשתלם ביותר
+                      </span>
+                    )}
+                    <p className="text-stone-500 text-sm font-black tracking-wide uppercase mb-2">{tier.units} יחידות</p>
+                    <p className="text-[#0C0A09] font-black mb-1" style={{ fontSize: "clamp(2rem, 5vw, 2.8rem)", letterSpacing: "-0.03em" }}>
+                      {formatILS(tier.price)}
+                    </p>
+                    <p className="gold-text font-black text-sm mb-6">
+                      {formatILS(tier.price / tier.units)} ליחידה
+                    </p>
+                    <a
+                      href={WHATSAPP}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-gold flex items-center justify-center py-3.5 font-black text-white text-sm mt-auto"
+                      style={{ borderRadius: 0 }}
+                    >
+                      להזמנה ולפרטים
+                    </a>
+                  </div>
+                </AnimateIn>
+              ))}
+            </div>
+
+            <AnimateIn variant="fadeUp" delay={0.15}>
+              <div className="max-w-3xl mx-auto mt-6 p-6 text-center" style={{ background: "rgba(160,144,114,0.07)", borderRadius: 16 }}>
+                <p className="text-[#0C0A09] font-black text-base mb-1">
+                  מיתוג אישי — תוספת {formatILS(BRANDING_PER_UNIT)} ליחידה
+                </p>
+                <p className="text-stone-600 text-sm font-semibold leading-relaxed">
+                  מדבקה בגודל {BRANDING_AREA.sticker.width}×{BRANDING_AREA.sticker.height} מ״מ ב{BRANDING_AREA.ink} על החזית הריקה של האריזה.
+                  כמות אחרת או צורך מיוחד? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="underline font-black" style={{ color: GOLD }}>דברו איתנו</a>.
+                </p>
+              </div>
+            </AnimateIn>
+          </div>
+        </section>
+
         {/* ── CUSTOM BRANDING ─────────────────────────────────────── */}
         <section id="branding" className="py-14 md:py-24 px-5 section-wash" style={{ borderTop: "1px solid rgba(160,144,114,0.15)", scrollMarginTop: 80 }}>
           <div className="max-w-5xl mx-auto">
@@ -263,6 +328,19 @@ export default function WholesalePage() {
               <p className="text-center text-stone-500 text-sm font-bold mt-5">
                 דוגמה: אריזה ממותגת של StayOn עם לוגו
               </p>
+            </AnimateIn>
+
+            {/* כלי הדמיית מיתוג */}
+            <AnimateIn variant="fadeUp" className="mb-12">
+              <div className="p-6 md:p-8 bg-white" style={{ border: "1px solid rgba(160,144,114,0.2)", borderRadius: 20 }}>
+                <div className="text-center mb-8">
+                  <p className="text-xs font-black tracking-[0.3em] uppercase mb-3" style={{ color: GOLD }}>Try Your Logo</p>
+                  <h3 className="text-[#0C0A09] font-black" style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", letterSpacing: "-0.02em" }}>
+                    נסו את הלוגו שלכם על האריזה
+                  </h3>
+                </div>
+                <BrandingMockup />
+              </div>
             </AnimateIn>
 
             <div className="grid md:grid-cols-2 gap-6">

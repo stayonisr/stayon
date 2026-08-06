@@ -18,6 +18,7 @@ function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
 const links = [
   { href: "/", label: "בית" },
   { href: "/product", label: "המוצר" },
+  { href: "/order", label: "הזמנה" },
   { href: "/wholesale", label: "לעסקים" },
 ];
 

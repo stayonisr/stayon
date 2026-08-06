@@ -51,6 +51,7 @@ export default function Footer() {
               {[
                 { href: "/", label: "דף הבית" },
                 { href: "/product", label: "המוצר" },
+                { href: "/order", label: "הזמנה" },
                 { href: "/wholesale", label: "לעסקים / סיטונאות" },
               ].map((l) => (
                 <li key={l.href}>
@@ -90,6 +91,23 @@ export default function Footer() {
         </div>
 
         <div className="gold-divider mb-6" />
+
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4">
+          {[
+            { href: "/terms", label: "תקנון" },
+            { href: "/returns", label: "ביטולים והחזרות" },
+            { href: "/privacy", label: "פרטיות" },
+            { href: "/accessibility", label: "נגישות" },
+          ].map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-stone-500 hover:text-[#c9b894] text-xs font-semibold transition-colors duration-150"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
 
         <p className="text-stone-600 text-xs text-center">
           © {new Date().getFullYear()} StayOn. כל הזכויות שמורות.
