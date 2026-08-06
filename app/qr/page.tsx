@@ -6,8 +6,8 @@ import { motion, useReducedMotion } from "motion/react";
 
 // ─── Links ───────────────────────────────────────────────────────────────
 const WHATSAPP  = "https://wa.me/972506226569?text=היי%20StayOn%2C%20סרקתי%20את%20הQR%20ורוצה%20לדעת%20עוד";
-const INSTAGRAM = "https://www.instagram.com/stayon_il/";
-const TIKTOK    = "https://www.tiktok.com/@stayon_il";
+const INSTAGRAM = "https://www.instagram.com/stayon.co.il/";
+const TIKTOK    = "https://www.tiktok.com/@stayon.co.il";
 const FACEBOOK  = "https://www.facebook.com/stayon.co.il/";
 const EMAIL     = "mailto:hello@stayon.co.il";
 const WEBSITE   = "https://stayon.co.il";

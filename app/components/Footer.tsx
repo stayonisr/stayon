@@ -3,8 +3,8 @@ import Image from "next/image";
 
 const WHATSAPP = "https://wa.me/972506226569";
 const GOLD = "#a09072";
-const INSTAGRAM = "https://www.instagram.com/stayon_il/";
-const TIKTOK = "https://www.tiktok.com/@stayon_il";
+const INSTAGRAM = "https://www.instagram.com/stayon.co.il/";
+const TIKTOK = "https://www.tiktok.com/@stayon.co.il";
 const FACEBOOK = "https://www.facebook.com/stayon.co.il/";
 
 export default function Footer() {
