@@ -7,9 +7,16 @@ import { BRANDING_AREA, WHATSAPP } from "@/lib/store";
 const GOLD = "#a09072";
 
 const { boxFace, sticker } = BRANDING_AREA;
-// המדבקה ביחס לפאה: 50/78 ברוחב, 30/38 בגובה
-const STICKER_W_PCT = (sticker.width / boxFace.width) * 100;
-const STICKER_H_PCT = (sticker.height / boxFace.height) * 100;
+
+// תמונת הפאה הריקה חתוכה מצילום האריזה האמיתי, עם שוליים קלים סביב הפאה.
+const FACE_IMAGE = { width: 786, height: 391, margin: 10 };
+// חלקה של הפאה עצמה מתוך התמונה (ללא השוליים)
+const FACE_W_RATIO = (FACE_IMAGE.width - FACE_IMAGE.margin * 2) / FACE_IMAGE.width;
+const FACE_H_RATIO = (FACE_IMAGE.height - FACE_IMAGE.margin * 2) / FACE_IMAGE.height;
+
+// המדבקה ביחס לתמונה: 50/78 מרוחב הפאה, 30/38 מגובהה
+const STICKER_W_PCT = (sticker.width / boxFace.width) * FACE_W_RATIO * 100;
+const STICKER_H_PCT = (sticker.height / boxFace.height) * FACE_H_RATIO * 100;
 
 export default function BrandingMockup() {
   const [logo, setLogo] = useState<string | null>(null);
@@ -62,25 +69,33 @@ export default function BrandingMockup() {
           }}
         />
 
-        {/* פאת האריזה — 78 × 38 מ״מ בפרופורציה מדויקת */}
+        {/* צילום הפאה הריקה של האריזה האמיתית */}
         <div
-          className="relative z-10 flex items-center justify-center bg-white"
+          className="relative z-10 flex items-center justify-center"
           style={{
-            width: "min(100%, 420px)",
-            aspectRatio: `${boxFace.width} / ${boxFace.height}`,
-            border: "1px solid rgba(160,144,114,0.35)",
-            borderRadius: 6,
-            boxShadow: "0 12px 30px rgba(12,10,9,0.10)",
+            width: "min(100%, 440px)",
+            aspectRatio: `${FACE_IMAGE.width} / ${FACE_IMAGE.height}`,
+            filter: "drop-shadow(0 14px 28px rgba(12,10,9,0.16))",
           }}
         >
-          {/* אזור המדבקה — 50 × 30 מ״מ */}
+          <Image
+            src="/photos/box-blank-face.png"
+            alt="הפאה הריקה של אריזת StayOn"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 440px"
+            className="object-contain"
+          />
+
+          {/* אזור המדבקה — 50 × 30 מ״מ, ממורכז על הפאה */}
           <div
-            className="relative flex items-center justify-center"
+            className="absolute flex items-center justify-center overflow-hidden"
             style={{
               width: `${STICKER_W_PCT}%`,
               height: `${STICKER_H_PCT}%`,
-              border: logo ? "1px solid rgba(160,144,114,0.35)" : "1.5px dashed rgba(160,144,114,0.55)",
-              background: logo ? "white" : "transparent",
+              border: logo ? "1px solid rgba(12,10,9,0.10)" : "1.5px dashed rgba(160,144,114,0.65)",
+              background: logo ? "#fdfdfc" : "transparent",
+              boxShadow: logo ? "0 2px 6px rgba(12,10,9,0.10)" : "none",
             }}
           >
             {logo ? (
@@ -89,11 +104,11 @@ export default function BrandingMockup() {
                 alt="הלוגו שלכם על האריזה"
                 fill
                 unoptimized
-                className="object-contain p-[2%]"
+                className="object-contain p-[3%]"
                 style={{ transform: `scale(${scale / 100})`, filter: "grayscale(1) contrast(1.35) brightness(0.85)" }}
               />
             ) : (
-              <span className="text-[11px] md:text-xs font-black text-center px-2" style={{ color: "#b8a888" }}>
+              <span className="text-[11px] md:text-xs font-black text-center px-2" style={{ color: "#a09072" }}>
                 אזור המדבקה
                 <br />
                 {sticker.width} × {sticker.height} מ״מ
@@ -103,7 +118,7 @@ export default function BrandingMockup() {
         </div>
 
         <p className="relative z-10 text-stone-500 text-xs font-bold mt-5 text-center leading-relaxed">
-          הדמיה של הפאה הריקה באריזה ({boxFace.width} × {boxFace.height} מ״מ)
+          הדמיה על הפאה הריקה של האריזה ({boxFace.width} × {boxFace.height} מ״מ)
           <br />
           המדבקה מודפסת ב{BRANDING_AREA.ink} · {sticker.width} × {sticker.height} מ״מ
         </p>
