@@ -45,11 +45,17 @@ export const SHIPPING: {
   },
 ];
 
-/** מארזים לעסקים */
+/** מדרגות כמות לעסקים — המחירים כוללים מע״מ */
 export const BUSINESS_TIERS = [
-  { units: 50, price: 1000 },
-  { units: 100, price: 1900 },
+  { units: 100, price: 2000 },
+  { units: 500, price: 9000 },
+  { units: 1000, price: 17000 },
 ] as const;
+
+/** המחיר הנמוך ביותר ליחידה מבין המדרגות */
+export const LOWEST_UNIT_PRICE = Math.min(
+  ...BUSINESS_TIERS.map((t) => t.price / t.units)
+);
 
 /** תוספת מיתוג ליחידה */
 export const BRANDING_PER_UNIT = 5;

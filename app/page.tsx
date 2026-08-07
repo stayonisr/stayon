@@ -7,6 +7,11 @@ import { Marquee } from "./components/Marquee";
 import { HomeGSAP } from "./components/HomeGSAP";
 import { ProductGallery } from "./components/ProductGallery";
 import ChargeAnimation from "./components/ChargeAnimation";
+import { BUSINESS_TIERS, LOWEST_UNIT_PRICE, BRANDING_PER_UNIT, formatILS } from "@/lib/store";
+
+const TIER_SUMMARY = BUSINESS_TIERS.map(
+  (t) => `${t.units.toLocaleString("he-IL")} יח׳ · ${formatILS(t.price)}`
+).join("  |  ");
 
 const WHATSAPP = "https://wa.me/972506226569";
 const GOLD = "#a09072";
@@ -124,7 +129,7 @@ export default function HomePage() {
                     </Link>
                   </div>
                   <p className="text-stone-500 text-sm font-bold mt-4">
-                    50 יח׳ · <span className="gold-text">₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span className="gold-text">₪1,900</span> &nbsp;|&nbsp; אפשרות מיתוג
+                    <span className="gold-text">{TIER_SUMMARY}</span> &nbsp;|&nbsp; אפשרות מיתוג
                   </p>
                 </AnimateIn>
               </div>
@@ -427,10 +432,10 @@ export default function HomePage() {
                 <div className="h-full flex flex-col p-8 md:p-10 bg-white" style={{ border: `2px solid ${GOLD}`, borderRadius: 18 }}>
                   <p className="text-xs font-black tracking-[0.3em] uppercase mb-3" style={{ color: GOLD }}>סיטונאות</p>
                   <h3 className="text-[#0C0A09] font-black mb-2" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", letterSpacing: "-0.02em" }}>
-                    50 או 100 יחידות
+                    מ-100 ועד 1,000 יחידות
                   </h3>
                   <p className="font-black gold-text mb-4" style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", letterSpacing: "-0.03em" }}>
-                    מ-₪19 ליחידה
+                    מ-{formatILS(LOWEST_UNIT_PRICE)} ליחידה
                   </p>
                   <ul className="flex flex-col gap-2 mb-8 flex-1">
                     {[
@@ -458,7 +463,7 @@ export default function HomePage() {
                     הלוגו שלכם על האריזה
                   </h3>
                   <p className="font-black gold-shimmer mb-4" style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", letterSpacing: "-0.03em" }}>
-                    +₪5 ליחידה
+                    +{formatILS(BRANDING_PER_UNIT)} ליחידה
                   </p>
                   <ul className="flex flex-col gap-2 mb-8 flex-1">
                     {[

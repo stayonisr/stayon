@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "לעסקים — StayOn | סיטונאות ומיתוג",
-  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. 50 יחידות ב-1,000 ₪, 100 יחידות ב-1,900 ₪, מיתוג בתוספת 5 ₪ ליחידה.",
+  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. 100 יחידות ב-2,000 ₪, 500 יחידות ב-9,000 ₪, 1,000 יחידות ב-17,000 ₪ — מיתוג בתוספת 5 ₪ ליחידה.",
 };
 
 const GOLD = "#a09072";
@@ -118,7 +118,7 @@ export default function WholesalePage() {
                     </a>
                   </div>
                   <p className="text-stone-400 text-sm font-bold mt-4">
-                    50 יח׳ · ₪1,000 &nbsp;|&nbsp; 100 יח׳ · ₪1,900 &nbsp;|&nbsp; מיתוג +₪5 ליחידה
+                    {BUSINESS_TIERS.map((t) => `${t.units.toLocaleString("he-IL")} יח׳ · ${formatILS(t.price)}`).join("  |  ")} &nbsp;|&nbsp; מיתוג +{formatILS(BRANDING_PER_UNIT)} ליחידה
                   </p>
                 </AnimateIn>
               </div>
@@ -151,24 +151,26 @@ export default function WholesalePage() {
               </p>
             </AnimateIn>
 
-            <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-              {BUSINESS_TIERS.map((tier, i) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
+              {BUSINESS_TIERS.map((tier, i) => {
+                const best = i === BUSINESS_TIERS.length - 1;
+                return (
                 <AnimateIn key={tier.units} variant="fadeUp" delay={0.05 + i * 0.07} className="h-full">
                   <div
                     className="h-full flex flex-col p-8 bg-white text-center"
                     style={{
-                      border: i === 1 ? `2px solid ${GOLD}` : "1px solid rgba(160,144,114,0.22)",
+                      border: best ? `2px solid ${GOLD}` : "1px solid rgba(160,144,114,0.22)",
                       borderRadius: 18,
                       boxShadow: "0 4px 24px rgba(12,10,9,0.05)",
                     }}
                   >
-                    {i === 1 && (
+                    {best && (
                       <span className="self-center text-[11px] font-black tracking-wider uppercase px-3 py-1 mb-4 text-white" style={{ background: GOLD }}>
                         המשתלם ביותר
                       </span>
                     )}
-                    <p className="text-stone-500 text-sm font-black tracking-wide uppercase mb-2">{tier.units} יחידות</p>
-                    <p className="text-[#0C0A09] font-black mb-1" style={{ fontSize: "clamp(2rem, 5vw, 2.8rem)", letterSpacing: "-0.03em" }}>
+                    <p className="text-stone-500 text-sm font-black tracking-wide uppercase mb-2">{tier.units.toLocaleString("he-IL")} יחידות</p>
+                    <p className="text-[#0C0A09] font-black mb-1" style={{ fontSize: "clamp(1.8rem, 4.5vw, 2.5rem)", letterSpacing: "-0.03em" }}>
                       {formatILS(tier.price)}
                     </p>
                     <p className="gold-text font-black text-sm mb-6">
@@ -185,7 +187,8 @@ export default function WholesalePage() {
                     </a>
                   </div>
                 </AnimateIn>
-              ))}
+                );
+              })}
             </div>
 
             <AnimateIn variant="fadeUp" delay={0.15}>

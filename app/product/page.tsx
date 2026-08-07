@@ -3,7 +3,12 @@ import Link from "next/link";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { AnimateIn, StaggerContainer, StaggerItem, HoverCard } from "../components/AnimateIn";
+import { BUSINESS_TIERS, BRANDING_PER_UNIT, formatILS } from "@/lib/store";
 import type { Metadata } from "next";
+
+const TIER_SUMMARY = BUSINESS_TIERS.map(
+  (t) => `${t.units.toLocaleString("he-IL")} יח׳ · ${formatILS(t.price)}`
+).join("  |  ");
 
 export const metadata: Metadata = {
   title: "המוצר — StayOn | מטען חירום נייד",
@@ -106,7 +111,7 @@ export default function ProductPage() {
                     </a>
                   </div>
                   <p className="text-stone-500 text-sm font-bold mt-4">
-                    50 יח׳ · <span className="gold-text">₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span className="gold-text">₪1,900</span> &nbsp;|&nbsp; אפשרות מיתוג
+                    <span className="gold-text">{TIER_SUMMARY}</span> &nbsp;|&nbsp; אפשרות מיתוג
                   </p>
                 </AnimateIn>
               </div>
@@ -325,7 +330,7 @@ export default function ProductPage() {
                 <span className="gold-shimmer">לא יתפספס?</span>
               </h2>
               <p className="text-stone-400 font-bold mb-8">
-                50 יח׳ · <span style={{ color: "#c9b894" }}>₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span style={{ color: "#c9b894" }}>₪1,900</span> &nbsp;|&nbsp; מיתוג +₪5
+                <span style={{ color: "#c9b894" }}>{TIER_SUMMARY}</span> &nbsp;|&nbsp; מיתוג +{formatILS(BRANDING_PER_UNIT)}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/wholesale#quote" className="btn-gold inline-flex items-center justify-center px-10 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
