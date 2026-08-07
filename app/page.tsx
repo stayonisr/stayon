@@ -7,9 +7,6 @@ import { Marquee } from "./components/Marquee";
 import { HomeGSAP } from "./components/HomeGSAP";
 import { ProductGallery } from "./components/ProductGallery";
 import ChargeAnimation from "./components/ChargeAnimation";
-import { PACK } from "@/lib/store";
-
-const PACK_UNITS = PACK.units;
 
 const WHATSAPP = "https://wa.me/972506226569";
 const GOLD = "#a09072";
@@ -119,15 +116,15 @@ export default function HomePage() {
 
                 <AnimateIn variant="fadeUp" delay={0.32}>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <Link href="/order" className="btn-gold inline-flex items-center justify-center px-10 py-5 text-lg font-black text-white cursor-pointer" style={{ borderRadius: 0 }}>
-                      לרכישה
+                    <Link href="/wholesale#pricing" className="btn-gold inline-flex items-center justify-center px-10 py-5 text-lg font-black text-white cursor-pointer" style={{ borderRadius: 0 }}>
+                      לעסקים ולסיטונאות
                     </Link>
                     <Link href="/product" className="btn-outline-gold inline-flex items-center justify-center px-7 py-5 text-base font-black cursor-pointer" style={{ borderRadius: 0, borderColor: GOLD }}>
                       פרטים על המוצר
                     </Link>
                   </div>
                   <p className="text-stone-500 text-sm font-bold mt-4">
-                    מארז 4 יחידות · <span className="gold-text">₪100</span> · משלוח חינם מ-2 מארזים
+                    50 יח׳ · <span className="gold-text">₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span className="gold-text">₪1,900</span> &nbsp;|&nbsp; אפשרות מיתוג
                   </p>
                 </AnimateIn>
               </div>
@@ -415,31 +412,31 @@ export default function HomePage() {
         <section className="py-16 md:py-24 px-5 section-cream" style={{ borderTop: "1px solid rgba(160,144,114,0.15)" }}>
           <div className="max-w-5xl mx-auto">
             <AnimateIn variant="fadeUp" className="text-center mb-12">
-              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>Buy StayOn</p>
+              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>For Business</p>
               <h2 className="text-[#0C0A09] mb-4" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-                איך תרצו <span className="gold-text">לקנות?</span>
+                למכור או <span className="gold-text">למתג?</span>
               </h2>
               <p className="text-stone-600 font-bold leading-relaxed max-w-xl mx-auto">
-                לבית ולרכב — או בכמות לעסק, לאירוע ולנקודת מכירה.
+                StayOn נמכר בכמויות לעסקים, לאירועים ולנקודות מכירה — עם אפשרות מיתוג.
               </p>
             </AnimateIn>
 
             <div className="grid md:grid-cols-2 gap-5">
-              {/* Retail */}
+              {/* Wholesale */}
               <AnimateIn variant="fadeUp" delay={0.05} className="h-full">
                 <div className="h-full flex flex-col p-8 md:p-10 bg-white" style={{ border: `2px solid ${GOLD}`, borderRadius: 18 }}>
-                  <p className="text-xs font-black tracking-[0.3em] uppercase mb-3" style={{ color: GOLD }}>לרכישה אישית</p>
+                  <p className="text-xs font-black tracking-[0.3em] uppercase mb-3" style={{ color: GOLD }}>סיטונאות</p>
                   <h3 className="text-[#0C0A09] font-black mb-2" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", letterSpacing: "-0.02em" }}>
-                    מארז {PACK_UNITS} יחידות
+                    50 או 100 יחידות
                   </h3>
                   <p className="font-black gold-text mb-4" style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", letterSpacing: "-0.03em" }}>
-                    ₪100
+                    מ-₪19 ליחידה
                   </p>
                   <ul className="flex flex-col gap-2 mb-8 flex-1">
                     {[
-                      "בוחרים כמה USB-C וכמה Lightning",
-                      "משלוח חינם מ-2 מארזים",
-                      "איסוף עצמי ללא עלות",
+                      "מחיר יורד ככל שהכמות עולה",
+                      "זמין ב-USB-C וב-Lightning",
+                      "לחנויות, קיוסקים ונקודות מכירה",
                     ].map((t) => (
                       <li key={t} className="flex items-start gap-2.5">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-2" style={{ background: GOLD }} />
@@ -447,27 +444,27 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/order" className="btn-gold flex items-center justify-center w-full px-7 py-4 font-black text-white text-center text-lg" style={{ borderRadius: 0 }}>
-                    לרכישה
+                  <Link href="/wholesale#pricing" className="btn-gold flex items-center justify-center w-full px-7 py-4 font-black text-white text-center text-lg" style={{ borderRadius: 0 }}>
+                    למחירי כמויות
                   </Link>
                 </div>
               </AnimateIn>
 
-              {/* Bulk */}
+              {/* Branding */}
               <AnimateIn variant="fadeUp" delay={0.12} className="h-full">
                 <div className="h-full flex flex-col p-8 md:p-10" style={{ background: "#0C0A09", borderRadius: 18 }}>
-                  <p className="text-xs font-black tracking-[0.3em] uppercase mb-3 text-[#c0b090]">רכישה בכמות</p>
+                  <p className="text-xs font-black tracking-[0.3em] uppercase mb-3 text-[#c0b090]">מיתוג אישי</p>
                   <h3 className="text-white font-black mb-2" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", letterSpacing: "-0.02em" }}>
-                    50 או 100 יחידות
+                    הלוגו שלכם על האריזה
                   </h3>
                   <p className="font-black gold-shimmer mb-4" style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", letterSpacing: "-0.03em" }}>
-                    מ-₪19 ליחידה
+                    +₪5 ליחידה
                   </p>
                   <ul className="flex flex-col gap-2 mb-8 flex-1">
                     {[
-                      "מחיר יורד ככל שהכמות עולה",
-                      "אפשרות מיתוג עם הלוגו שלכם",
-                      "לחנויות, אירועים ונקודות מכירה",
+                      "מדבקה על החזית הריקה של האריזה",
+                      "מתנה ממותגת לאירועים וכנסים",
+                      "הדמיה של הלוגו שלכם באתר",
                     ].map((t) => (
                       <li key={t} className="flex items-start gap-2.5">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-2" style={{ background: GOLD }} />
@@ -475,8 +472,8 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/wholesale#pricing" className="btn-gold flex items-center justify-center w-full px-7 py-4 font-black text-white text-center text-lg" style={{ borderRadius: 0 }}>
-                    למחירי כמויות
+                  <Link href="/wholesale#branding" className="btn-gold flex items-center justify-center w-full px-7 py-4 font-black text-white text-center text-lg" style={{ borderRadius: 0 }}>
+                    לפרטי המיתוג
                   </Link>
                 </div>
               </AnimateIn>
@@ -498,11 +495,11 @@ export default function HomePage() {
                 <span style={{ color: GOLD }}>עוד קצת זמן כשהטלפון כמעט נגמר.</span>
               </p>
               <p className="text-stone-600 font-bold text-lg mb-9">
-                מארז {PACK_UNITS} יחידות · <span style={{ color: GOLD, fontWeight: 800 }}>₪100</span> · משלוח חינם מ-2 מארזים
+                מוכרים בכמויות לעסקים, לאירועים ולנקודות מכירה — <span style={{ color: GOLD, fontWeight: 800 }}>עם אפשרות מיתוג.</span>
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/order" className="btn-gold inline-flex items-center justify-center px-10 py-5 text-lg font-black text-white" style={{ borderRadius: 0 }}>
-                  לרכישה
+                <Link href="/wholesale#quote" className="btn-gold inline-flex items-center justify-center px-10 py-5 text-lg font-black text-white" style={{ borderRadius: 0 }}>
+                  בקשת הצעת מחיר
                 </Link>
                 <a
                   href={WHATSAPP}

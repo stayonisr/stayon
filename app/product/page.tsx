@@ -89,8 +89,8 @@ export default function ProductPage() {
 
                 <AnimateIn variant="fadeUp" delay={0.3}>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                    <Link href="/order" className="btn-gold inline-flex items-center justify-center px-9 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
-                      לרכישה
+                    <Link href="/wholesale#pricing" className="btn-gold inline-flex items-center justify-center px-9 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
+                      לעסקים ולסיטונאות
                     </Link>
                     <a
                       href={WHATSAPP}
@@ -106,7 +106,7 @@ export default function ProductPage() {
                     </a>
                   </div>
                   <p className="text-stone-500 text-sm font-bold mt-4">
-                    מארז 4 יחידות · <span className="gold-text">₪100</span> · משלוח חינם מ-2 מארזים
+                    50 יח׳ · <span className="gold-text">₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span className="gold-text">₪1,900</span> &nbsp;|&nbsp; אפשרות מיתוג
                   </p>
                 </AnimateIn>
               </div>
@@ -169,7 +169,7 @@ export default function ProductPage() {
                     { num: "01", he: "פותחים", en: "Open", desc: "מוציאים מהאריזה הקומפקטית — קטן ונוח לכיס." },
                     { num: "02", he: "מחברים", en: "Plug in", desc: "מכניסים ישירות לטלפון — USB-C או Lightning, לפי הדגם. אין כבל. אין מתאמים." },
                     { num: "03", he: "נושמים", en: "Breathe", desc: "הטלפון מתחיל להיטען מיידית. הלחץ נגמר." },
-                    { num: "04", he: "ממחזרים", en: "Recycle", desc: "משליכים לפח המחזור - שומרים על הסביבה." },
+                    { num: "04", he: "ממחזרים", en: "Recycle", desc: "משליכים לפח סוללות ייעודי — שומרים על הסביבה." },
                   ].map((s) => (
                     <StaggerItem key={s.num}>
                       <div className="flex gap-4 mb-5">
@@ -325,14 +325,14 @@ export default function ProductPage() {
                 <span className="gold-shimmer">לא יתפספס?</span>
               </h2>
               <p className="text-stone-400 font-bold mb-8">
-                מארז 4 יחידות · <span style={{ color: "#c9b894" }}>₪100</span> · משלוח חינם מ-2 מארזים
+                50 יח׳ · <span style={{ color: "#c9b894" }}>₪1,000</span> &nbsp;|&nbsp; 100 יח׳ · <span style={{ color: "#c9b894" }}>₪1,900</span> &nbsp;|&nbsp; מיתוג +₪5
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/order" className="btn-gold inline-flex items-center justify-center px-10 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
-                  לרכישה
+                <Link href="/wholesale#quote" className="btn-gold inline-flex items-center justify-center px-10 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
+                  בקשת הצעת מחיר
                 </Link>
                 <Link href="/wholesale#pricing" className="btn-outline-gold inline-flex items-center justify-center px-8 py-4 font-black cursor-pointer" style={{ borderRadius: 0, borderColor: GOLD }}>
-                  רכישה בכמות →
+                  למחירי כמויות →
                 </Link>
               </div>
             </AnimateIn>

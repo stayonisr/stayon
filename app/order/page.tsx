@@ -1,22 +1,14 @@
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import OrderClient from "./OrderClient";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "הזמנה — StayOn | מארז 4 יחידות",
-  description:
-    "הזמנת StayOn — מארז 4 מטעני חירום ניידים ב-100 ₪. בוחרים כמה USB-C וכמה Lightning, ומ-2 מארזים המשלוח חינם.",
-};
+// ─────────────────────────────────────────────────────────────────
+// מכירה לפרטיים מושבתת כרגע — האתר מציג רק מכירה לעסקים.
+// הקוד של דף ההזמנה נשמר ב-OrderClient.tsx ובנתיב /api/order.
+//
+// להחזרת המכירה לפרטיים:
+//   1. למחוק את ה-redirect למטה ולהחזיר את הרינדור המקורי (בהיסטוריית git, קומיט 63455d3)
+//   2. להחזיר את הקישורים ל-/order בניווט, בפוטר ובקריאות לפעולה
+// ─────────────────────────────────────────────────────────────────
 
 export default function OrderPage() {
-  return (
-    <>
-      <Nav dark={false} />
-      <main className="bg-white">
-        <OrderClient />
-      </main>
-      <Footer />
-    </>
-  );
+  redirect("/wholesale");
 }

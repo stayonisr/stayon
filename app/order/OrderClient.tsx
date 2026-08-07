@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   PACK,
   SHIPPING,
@@ -37,6 +37,21 @@ export default function OrderClient() {
   });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+
+  // סרגל דביק במובייל — מופיע רק כשכרטיס הסיכום יצא מהמסך
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  useEffect(() => {
+    const el = summaryRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowStickyBar(!entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const packCount = packs.length;
   const subtotal = packsSubtotal(packCount);
@@ -334,7 +349,7 @@ export default function OrderClient() {
 
             {/* ── סיכום ────────────────────────────────────────── */}
             <div className="lg:sticky lg:top-24 flex flex-col gap-4">
-              <div className="bg-white p-6 md:p-7" style={{ border: `2px solid ${GOLD}`, borderRadius: 16 }}>
+              <div ref={summaryRef} className="bg-white p-6 md:p-7" style={{ border: `2px solid ${GOLD}`, borderRadius: 16 }}>
                 <h2 className="text-[#0C0A09] font-black text-lg mb-5">סיכום הזמנה</h2>
 
                 <div className="flex flex-col gap-3 text-sm font-bold pb-5" style={{ borderBottom: "1px solid rgba(160,144,114,0.2)" }}>
@@ -410,6 +425,40 @@ export default function OrderClient() {
             </div>
           </div>
         </section>
+
+        {/* ── סרגל דביק — מובייל בלבד ─────────────────────────────── */}
+        <div
+          className={`lg:hidden fixed bottom-0 inset-x-0 z-40 transition-transform duration-300 ${
+            showStickyBar ? "translate-y-0" : "translate-y-full"
+          }`}
+          style={{
+            background: "rgba(255,255,255,0.97)",
+            backdropFilter: "blur(10px)",
+            borderTop: "1px solid rgba(160,144,114,0.3)",
+            boxShadow: "0 -4px 20px rgba(12,10,9,0.08)",
+            paddingBottom: "env(safe-area-inset-bottom)",
+            pointerEvents: showStickyBar ? "auto" : "none",
+          }}
+          aria-hidden={!showStickyBar}
+        >
+          <div className="flex items-center gap-3 px-4 py-3">
+            <div className="shrink-0">
+              <p className="text-stone-500 text-[11px] font-bold leading-none mb-1">
+                {packCount} מארזים · {packCount * PACK.units} יח׳
+              </p>
+              <p className="font-black text-xl gold-text tabular-nums leading-none">{formatILS(total)}</p>
+            </div>
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              tabIndex={showStickyBar ? 0 : -1}
+              className="flex-1 py-3.5 text-white font-black text-base transition-opacity hover:opacity-90 disabled:opacity-60"
+              style={{ background: GOLD, borderRadius: 0 }}
+            >
+              {status === "sending" ? "שולח..." : "שליחת הזמנה"}
+            </button>
+          </div>
+        </div>
       </form>
     </>
   );

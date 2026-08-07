@@ -18,7 +18,6 @@ function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
 const links = [
   { href: "/", label: "בית" },
   { href: "/product", label: "המוצר" },
-  { href: "/order", label: "הזמנה" },
   { href: "/wholesale", label: "לעסקים" },
 ];
 
@@ -73,11 +72,11 @@ export default function Nav({ dark = true }: { dark?: boolean }) {
             <WhatsAppIcon className="w-4 h-4" />
           </a>
           <Link
-            href="/order"
+            href="/wholesale#quote"
             className="flex items-center px-4 md:px-5 py-1.5 md:py-2 text-xs md:text-sm font-black text-white transition-opacity hover:opacity-85"
             style={{ background: GOLD }}
           >
-            לרכישה
+            הצעת מחיר
           </Link>
         </div>
 
