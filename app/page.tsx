@@ -184,7 +184,7 @@ export default function HomePage() {
               ].map((s) => (
                 <div key={s.label}>
                   <div className="font-black leading-none mb-2 gold-text" style={{ fontSize: "clamp(2.4rem, 6vw, 3.5rem)", letterSpacing: "-0.03em" }}>
-                    <span data-count={s.num}>0</span>{s.suffix}
+                    <span data-count={s.num}>{s.num.toLocaleString("en-US")}</span>{s.suffix}
                   </div>
                   <div className="text-stone-500 text-xs font-bold tracking-wide uppercase">{s.label}</div>
                 </div>
