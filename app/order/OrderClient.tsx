@@ -4,28 +4,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  PACK,
+  RETAIL_PACKS,
   SHIPPING,
-  FREE_SHIPPING_FROM_PACKS,
+  MAX_PACKS_PER_ORDER,
   BUSINESS,
   WHATSAPP,
-  packsSubtotal,
+  getPack,
   shippingPrice,
   orderTotal,
   formatILS,
+  type PackId,
   type ShippingId,
 } from "@/lib/store";
 
 const GOLD = "#a09072";
-const MAX_PACKS = 12;
-/** ברירת מחדל לכל מארז — חצי USB-C, חצי Lightning */
-const DEFAULT_USBC = Math.floor(PACK.units / 2);
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function OrderClient() {
-  // כמות USB-C בכל מארז — האורך של המערך הוא מספר המארזים
-  const [packs, setPacks] = useState<number[]>([DEFAULT_USBC]);
+export default function OrderClient({ initialPack = "pack6" }: { initialPack?: PackId }) {
+  const [packId, setPackId] = useState<PackId>(initialPack);
+  const [qty, setQty] = useState(1);
+  const pack = getPack(packId) ?? RETAIL_PACKS[0];
+  const units = pack.units * qty;
+  // כמות USB-C מתוך סך היחידות; היתרה Lightning
+  const [usbC, setUsbCRaw] = useState(Math.ceil(pack.units / 2));
+  const totalUsbC = Math.min(usbC, units);
+  const totalLightning = units - totalUsbC;
   const [shipping, setShipping] = useState<ShippingId>("pickup-point");
   const [form, setForm] = useState({
     name: "",
@@ -53,27 +57,26 @@ export default function OrderClient() {
     return () => observer.disconnect();
   }, []);
 
-  const packCount = packs.length;
-  const subtotal = packsSubtotal(packCount);
-  const ship = shippingPrice(packCount, shipping);
-  const total = orderTotal(packCount, shipping);
-  const freeShipping = packCount >= FREE_SHIPPING_FROM_PACKS && shipping !== "self";
+  const subtotal = pack.price * qty;
+  const ship = shippingPrice(shipping);
+  const total = orderTotal(packId, qty, shipping);
   const needsAddress = shipping !== "self";
 
-  const totalUsbC = packs.reduce((sum, n) => sum + n, 0);
-  const totalLightning = packCount * PACK.units - totalUsbC;
-
-  function setPackCount(next: number) {
-    const n = Math.max(1, Math.min(MAX_PACKS, next));
-    setPacks((prev) => {
-      if (n === prev.length) return prev;
-      if (n < prev.length) return prev.slice(0, n);
-      return [...prev, ...Array(n - prev.length).fill(DEFAULT_USBC)];
-    });
+  function choosePack(id: PackId) {
+    const next = getPack(id);
+    if (!next) return;
+    setPackId(id);
+    setUsbCRaw(Math.ceil((next.units * qty) / 2));
   }
 
-  function setUsbC(packIndex: number, count: number) {
-    setPacks((prev) => prev.map((v, i) => (i === packIndex ? count : v)));
+  function changeQty(next: number) {
+    const n = Math.max(1, Math.min(MAX_PACKS_PER_ORDER, next));
+    setQty(n);
+    setUsbCRaw(Math.ceil((pack.units * n) / 2));
+  }
+
+  function setUsbC(n: number) {
+    setUsbCRaw(Math.max(0, Math.min(units, n)));
   }
 
   function change(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -90,9 +93,10 @@ export default function OrderClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          packs,
+          packId,
+          qty,
+          usbC: totalUsbC,
           shipping,
-          totals: { subtotal, shipping: ship, total },
           customer: form,
         }),
       });
@@ -166,8 +170,8 @@ export default function OrderClient() {
             הזמנת <span className="gold-text">StayOn</span>
           </h1>
           <p className="text-stone-600 font-bold leading-relaxed max-w-xl mx-auto">
-            מארז {PACK.units} יחידות ב-{formatILS(PACK.price)}. בוחרים כמה USB-C וכמה Lightning בכל מארז —
-            ומ-{FREE_SHIPPING_FROM_PACKS} מארזים המשלוח עלינו.
+            מטען חירום לכל תיק, רכב ובית. בוחרים מארז, בוחרים USB-C או Lightning —
+            והמשלוח לנקודת חלוקה כבר כלול במחיר.
           </p>
         </div>
       </section>
@@ -179,40 +183,70 @@ export default function OrderClient() {
             {/* ── עמודת הגדרה ─────────────────────────────────── */}
             <div className="flex flex-col gap-5">
 
-              {/* כמות מארזים */}
+              {/* בחירת מארז */}
               <div className="bg-white p-6 md:p-7" style={{ border: "1px solid rgba(160,144,114,0.2)", borderRadius: 16 }}>
-                <div className="flex items-start gap-4 mb-6">
-                  <Image
-                    src="/photos/box-front.png"
-                    alt="מארז StayOn"
-                    width={120}
-                    height={120}
-                    className="w-20 h-20 object-contain shrink-0"
-                  />
-                  <div className="flex-1">
-                    <h2 className="text-[#0C0A09] font-black text-lg mb-1">מארז {PACK.units} יחידות</h2>
-                    <p className="text-stone-500 text-sm font-semibold">{formatILS(PACK.price)} למארז · כולל מע״מ</p>
-                  </div>
+                <h2 className="text-[#0C0A09] font-black text-lg mb-5">בחירת מארז</h2>
+                <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="בחירת מארז">
+                  {RETAIL_PACKS.map((p) => {
+                    const selected = p.id === packId;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => choosePack(p.id)}
+                        className="relative text-center p-4 md:p-5 transition-colors"
+                        style={{
+                          border: selected ? `2px solid ${GOLD}` : "1px solid rgba(160,144,114,0.3)",
+                          background: selected ? "rgba(160,144,114,0.06)" : "white",
+                          borderRadius: 12,
+                        }}
+                      >
+                        {p.badge && (
+                          <span
+                            className="absolute -top-2.5 right-1/2 translate-x-1/2 px-2.5 py-0.5 text-[11px] font-black text-white whitespace-nowrap"
+                            style={{ background: GOLD }}
+                          >
+                            {p.badge}
+                          </span>
+                        )}
+                        <Image
+                          src="/photos/box-front.png"
+                          alt=""
+                          width={96}
+                          height={96}
+                          className="w-14 h-14 md:w-16 md:h-16 object-contain mx-auto mb-2"
+                        />
+                        <div className="text-[#0C0A09] font-black text-base">{p.label}</div>
+                        <div className="text-stone-500 text-xs font-semibold mb-2">{p.tagline}</div>
+                        <div className="font-black text-xl gold-text tabular-nums">{formatILS(p.price)}</div>
+                        <div className="text-stone-500 text-[11px] font-bold">
+                          {formatILS(Math.round(p.price / p.units))} ליחידה · כולל משלוח
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-between gap-4 mt-6">
                   <span className="text-[#0C0A09] font-black text-sm">כמה מארזים?</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setPackCount(packCount - 1)}
-                      disabled={packCount <= 1}
+                      onClick={() => changeQty(qty - 1)}
+                      disabled={qty <= 1}
                       aria-label="הפחת מארז"
                       className="w-10 h-10 flex items-center justify-center font-black text-lg disabled:opacity-30 transition-opacity"
                       style={{ border: `1px solid ${GOLD}`, color: GOLD }}
                     >
                       −
                     </button>
-                    <span className="w-12 text-center text-[#0C0A09] font-black text-xl tabular-nums">{packCount}</span>
+                    <span className="w-12 text-center text-[#0C0A09] font-black text-xl tabular-nums">{qty}</span>
                     <button
                       type="button"
-                      onClick={() => setPackCount(packCount + 1)}
-                      disabled={packCount >= MAX_PACKS}
+                      onClick={() => changeQty(qty + 1)}
+                      disabled={qty >= MAX_PACKS_PER_ORDER}
                       aria-label="הוסף מארז"
                       className="w-10 h-10 flex items-center justify-center font-black text-lg text-white disabled:opacity-30 transition-opacity"
                       style={{ background: GOLD }}
@@ -221,54 +255,28 @@ export default function OrderClient() {
                     </button>
                   </div>
                 </div>
-
-                {packCount < FREE_SHIPPING_FROM_PACKS && (
+                {qty >= MAX_PACKS_PER_ORDER && (
                   <p className="mt-4 text-sm font-bold p-3" style={{ background: "rgba(160,144,114,0.08)", color: "#5a4a32" }}>
-                    הוסיפו עוד מארז אחד — והמשלוח עלינו 🎁
+                    צריכים יותר? מ-30 יחידות יש מחירי עסקים —{" "}
+                    <Link href="/wholesale" className="underline">לפרטים</Link>
                   </p>
                 )}
               </div>
 
-              {/* בורר דגמים */}
+              {/* בורר חיבורים */}
               <div className="bg-white p-6 md:p-7" style={{ border: "1px solid rgba(160,144,114,0.2)", borderRadius: 16 }}>
                 <h2 className="text-[#0C0A09] font-black text-lg mb-1">בחירת חיבורים</h2>
-                <p className="text-stone-500 text-sm font-semibold mb-6">
-                  בכל מארז — בחרו כמה USB-C, והיתרה תושלם אוטומטית ב-Lightning.
+                <p className="text-stone-500 text-sm font-semibold mb-5">
+                  אייפון 15 ומעלה ורוב מכשירי אנדרואיד — USB-C. אייפון 14 ומטה — Lightning.
                 </p>
-
-                <div className="flex flex-col gap-5">
-                  {packs.map((usbC, i) => (
-                    <div key={i} className="pb-5" style={{ borderBottom: i < packs.length - 1 ? "1px solid rgba(160,144,114,0.15)" : "none" }}>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[#0C0A09] font-black text-sm">מארז {i + 1}</span>
-                        <span className="text-xs font-bold" style={{ color: GOLD }}>
-                          {usbC} × USB-C · {PACK.units - usbC} × Lightning
-                        </span>
-                      </div>
-                      <div className="flex gap-2" role="group" aria-label={`כמות USB-C במארז ${i + 1}`}>
-                        {Array.from({ length: PACK.units + 1 }, (_, n) => (
-                          <button
-                            key={n}
-                            type="button"
-                            onClick={() => setUsbC(i, n)}
-                            aria-pressed={usbC === n}
-                            className="flex-1 py-2.5 text-sm font-black transition-colors"
-                            style={
-                              usbC === n
-                                ? { background: GOLD, color: "white", border: `1px solid ${GOLD}` }
-                                : { background: "white", color: "#78716c", border: "1px solid rgba(160,144,114,0.3)" }
-                            }
-                          >
-                            {n}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex justify-between mt-1.5 text-[11px] font-bold text-stone-400">
-                        <span>הכל Lightning</span>
-                        <span>הכל USB-C</span>
-                      </div>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <ConnectorCount label="USB-C" value={totalUsbC} onMinus={() => setUsbC(totalUsbC - 1)} onPlus={() => setUsbC(totalUsbC + 1)} canMinus={totalUsbC > 0} canPlus={totalUsbC < units} />
+                  <ConnectorCount label="Lightning" value={totalLightning} onMinus={() => setUsbC(totalUsbC + 1)} onPlus={() => setUsbC(totalUsbC - 1)} canMinus={totalLightning > 0} canPlus={totalLightning < units} />
+                </div>
+                <div className="flex gap-2 text-xs font-black">
+                  <button type="button" onClick={() => setUsbC(units)} className="flex-1 py-2" style={{ border: "1px solid rgba(160,144,114,0.3)", color: "#78716c" }}>הכל USB-C</button>
+                  <button type="button" onClick={() => setUsbC(Math.ceil(units / 2))} className="flex-1 py-2" style={{ border: "1px solid rgba(160,144,114,0.3)", color: "#78716c" }}>חצי-חצי</button>
+                  <button type="button" onClick={() => setUsbC(0)} className="flex-1 py-2" style={{ border: "1px solid rgba(160,144,114,0.3)", color: "#78716c" }}>הכל Lightning</button>
                 </div>
               </div>
 
@@ -278,7 +286,6 @@ export default function OrderClient() {
                 <div className="flex flex-col gap-3">
                   {SHIPPING.map((opt) => {
                     const selected = shipping === opt.id;
-                    const isFree = opt.id !== "self" && packCount >= FREE_SHIPPING_FROM_PACKS;
                     return (
                       <label
                         key={opt.id}
@@ -301,8 +308,8 @@ export default function OrderClient() {
                           <div className="text-[#0C0A09] font-black text-sm">{opt.label}</div>
                           <div className="text-stone-500 text-xs font-semibold mt-0.5">{opt.note} · {opt.eta}</div>
                         </div>
-                        <div className="text-sm font-black shrink-0" style={{ color: isFree || opt.price === 0 ? GOLD : "#0C0A09" }}>
-                          {opt.price === 0 ? "חינם" : isFree ? "חינם" : formatILS(opt.price)}
+                        <div className="text-sm font-black shrink-0" style={{ color: opt.price === 0 ? GOLD : "#0C0A09" }}>
+                          {opt.price === 0 ? (opt.id === "self" ? "חינם" : "כלול") : `+${formatILS(opt.price)}`}
                         </div>
                       </label>
                     );
@@ -353,12 +360,12 @@ export default function OrderClient() {
                 <h2 className="text-[#0C0A09] font-black text-lg mb-5">סיכום הזמנה</h2>
 
                 <div className="flex flex-col gap-3 text-sm font-bold pb-5" style={{ borderBottom: "1px solid rgba(160,144,114,0.2)" }}>
-                  <Row label={`${packCount} × מארז ${PACK.units} יחידות`} value={formatILS(subtotal)} />
+                  <Row label={`${qty} × ${pack.label}`} value={formatILS(subtotal)} />
                   <Row label="סה״כ USB-C" value={`${totalUsbC} יח׳`} muted />
                   <Row label="סה״כ Lightning" value={`${totalLightning} יח׳`} muted />
                   <Row
                     label="משלוח"
-                    value={ship === 0 ? (freeShipping ? "חינם 🎁" : "חינם") : formatILS(ship)}
+                    value={ship === 0 ? (shipping === "self" ? "איסוף עצמי" : "כלול") : formatILS(ship)}
                     gold={ship === 0}
                   />
                 </div>
@@ -392,7 +399,7 @@ export default function OrderClient() {
               <div className="p-6" style={{ background: "#0C0A09", borderRadius: 16 }}>
                 <p className="text-white font-black text-base mb-2">צריכים כמות גדולה?</p>
                 <p className="text-stone-300 text-sm font-semibold leading-relaxed mb-5">
-                  מ-50 יחידות יש מחירים מיוחדים, ואפשר גם למתג את האריזה עם הלוגו שלכם.
+                  מ-30 יחידות יש מחירי עסקים, ואפשר גם למתג את האריזה עם הלוגו שלכם.
                 </p>
                 <div className="flex flex-col gap-2.5">
                   <Link
@@ -444,7 +451,7 @@ export default function OrderClient() {
           <div className="flex items-center gap-3 px-4 py-3">
             <div className="shrink-0">
               <p className="text-stone-500 text-[11px] font-bold leading-none mb-1">
-                {packCount} מארזים · {packCount * PACK.units} יח׳
+                {qty} × {pack.label} · {units} יח׳
               </p>
               <p className="font-black text-xl gold-text tabular-nums leading-none">{formatILS(total)}</p>
             </div>
@@ -505,6 +512,32 @@ function Row({ label, value, muted = false, gold = false }: { label: string; val
       <span className={`tabular-nums ${gold ? "gold-text font-black" : muted ? "text-stone-500 font-semibold" : "text-[#0C0A09] font-black"}`}>
         {value}
       </span>
+    </div>
+  );
+}
+
+function ConnectorCount({
+  label, value, onMinus, onPlus, canMinus, canPlus,
+}: {
+  label: string;
+  value: number;
+  onMinus: () => void;
+  onPlus: () => void;
+  canMinus: boolean;
+  canPlus: boolean;
+}) {
+  return (
+    <div className="p-3 text-center" style={{ border: "1px solid rgba(160,144,114,0.25)", borderRadius: 12 }}>
+      <div className="text-[#0C0A09] font-black text-sm mb-2">{label}</div>
+      <div className="flex items-center justify-center gap-2">
+        <button type="button" onClick={onMinus} disabled={!canMinus} aria-label={`פחות ${label}`}
+          className="w-9 h-9 flex items-center justify-center font-black disabled:opacity-30"
+          style={{ border: `1px solid ${GOLD}`, color: GOLD }}>−</button>
+        <span className="w-8 text-center font-black text-lg tabular-nums text-[#0C0A09]">{value}</span>
+        <button type="button" onClick={onPlus} disabled={!canPlus} aria-label={`עוד ${label}`}
+          className="w-9 h-9 flex items-center justify-center font-black text-white disabled:opacity-30"
+          style={{ background: GOLD }}>+</button>
+      </div>
     </div>
   );
 }

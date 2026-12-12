@@ -3,7 +3,7 @@ import Link from "next/link";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { AnimateIn, StaggerContainer, StaggerItem, HoverCard } from "../components/AnimateIn";
-import { BUSINESS_TIERS, BRANDING_PER_UNIT, formatILS } from "@/lib/store";
+import { BUSINESS_TIERS, BRANDING_PER_UNIT, RETAIL_PACKS, formatILS } from "@/lib/store";
 import type { Metadata } from "next";
 
 const TIER_SUMMARY = BUSINESS_TIERS.map(
@@ -94,8 +94,11 @@ export default function ProductPage() {
 
                 <AnimateIn variant="fadeUp" delay={0.3}>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                    <Link href="/wholesale#pricing" className="btn-gold inline-flex items-center justify-center px-9 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
-                      לעסקים ולסיטונאות
+                    <Link href="/order" className="btn-gold inline-flex items-center justify-center px-9 py-4 text-lg font-black text-white" style={{ borderRadius: 0 }}>
+                      לרכישה · מ-{formatILS(RETAIL_PACKS[0].price)}
+                    </Link>
+                    <Link href="/wholesale#pricing" className="btn-outline-gold inline-flex items-center justify-center px-6 py-4 font-black" style={{ borderRadius: 0, borderColor: GOLD }}>
+                      לעסקים
                     </Link>
                     <a
                       href={WHATSAPP}

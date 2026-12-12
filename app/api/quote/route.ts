@@ -32,6 +32,7 @@ export async function POST(request: Request) {
   const email = String(body.email ?? "").trim();
   const quantity = String(body.quantity ?? "").trim();
   const message = String(body.message ?? "").trim();
+  const track = String(body.track ?? "").trim().slice(0, 80);
 
   if (!name || !business || !phone || !email) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
         <tr><td style="padding:6px 14px 6px 0;font-weight:bold">עסק</td><td>${esc(business)}</td></tr>
         <tr><td style="padding:6px 14px 6px 0;font-weight:bold">טלפון</td><td>${esc(phone)}</td></tr>
         <tr><td style="padding:6px 14px 6px 0;font-weight:bold">אימייל</td><td>${esc(email)}</td></tr>
+        <tr><td style="padding:6px 14px 6px 0;font-weight:bold">סוג פנייה</td><td>${esc(track) || "—"}</td></tr>
         <tr><td style="padding:6px 14px 6px 0;font-weight:bold">כמות</td><td>${esc(quantity) || "—"}</td></tr>
         <tr><td style="padding:6px 14px 6px 0;font-weight:bold;vertical-align:top">הודעה</td><td>${esc(message).replace(/\n/g, "<br />") || "—"}</td></tr>
       </table>
@@ -60,7 +62,7 @@ export async function POST(request: Request) {
       from: FROM,
       to: [TO],
       replyTo: email,
-      subject: `בקשת הצעת מחיר — ${business} (${name})`,
+      subject: `בקשת הצעת מחיר${track ? ` [${track}]` : ""} — ${business} (${name})`,
       html,
     });
     if (error) {

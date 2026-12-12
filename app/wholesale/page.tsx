@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "לעסקים — StayOn | סיטונאות ומיתוג",
-  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. 100 יחידות ב-2,000 ₪, 500 יחידות ב-9,000 ₪, 1,000 יחידות ב-17,000 ₪ — מיתוג בתוספת 5 ₪ ליחידה.",
+  description: "StayOn לעסקים: מטען חירום נייד ממותג עם הלוגו שלכם. זמין ב-USB-C ו-Lightning. 30 יחידות ב-660 ₪, 100 יחידות ב-2,000 ₪, 500 יחידות ב-9,000 ₪, 1,000 יחידות ב-17,000 ₪ — מיתוג בתוספת 5 ₪ ליחידה.",
 };
 
 const GOLD = "#a09072";
@@ -79,7 +79,7 @@ export default function WholesalePage() {
                     className="w-[112%] max-w-none h-auto -mx-[6%]"
                   />
                   <div className="grid grid-cols-2 gap-2 w-full mt-4">
-                    {["מינימום 100 יח׳", "לוגו מותאם", "אספקה לפי כמות", "תמיכה ישירה"].map((label) => (
+                    {["מינימום 30 יח׳", "לוגו מותאם", "אספקה לפי כמות", "תמיכה ישירה"].map((label) => (
                       <div key={label} className="flex items-center justify-center px-3 py-2 text-xs font-black text-center" style={{ border: "1px solid rgba(160,144,114,0.4)", background: "rgba(160,144,114,0.08)", color: "#c0b090" }}>
                         {label}
                       </div>
@@ -151,13 +151,13 @@ export default function WholesalePage() {
               </p>
             </AnimateIn>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 max-w-5xl mx-auto">
               {BUSINESS_TIERS.map((tier, i) => {
                 const best = i === BUSINESS_TIERS.length - 1;
                 return (
                 <AnimateIn key={tier.units} variant="fadeUp" delay={0.05 + i * 0.07} className="h-full">
                   <div
-                    className="h-full flex flex-col p-8 bg-white text-center"
+                    className="h-full flex flex-col p-5 md:p-8 bg-white text-center"
                     style={{
                       border: best ? `2px solid ${GOLD}` : "1px solid rgba(160,144,114,0.22)",
                       borderRadius: 18,
@@ -190,6 +190,18 @@ export default function WholesalePage() {
                 );
               })}
             </div>
+
+            <AnimateIn variant="fadeUp" delay={0.12}>
+              <div className="max-w-3xl mx-auto mt-6 p-6 text-center bg-white" style={{ border: `1px solid ${GOLD}`, borderRadius: 16 }}>
+                <p className="text-[#0C0A09] font-black text-base mb-1">
+                  יש לכם חנות, קיוסק, תחנת דלק או דוכן?
+                </p>
+                <p className="text-stone-600 text-sm font-semibold leading-relaxed">
+                  StayOn נקנה בדיוק ברגע שהסוללה נגמרת — ליד הקופה. מתחילים מ-{BUSINESS_TIERS[0].units} יחידות
+                  ב-{formatILS(BUSINESS_TIERS[0].price / BUSINESS_TIERS[0].units)} ליחידה; מחיר מכירה מומלץ לצרכן: ₪35–39.
+                </p>
+              </div>
+            </AnimateIn>
 
             <AnimateIn variant="fadeUp" delay={0.15}>
               <div className="max-w-3xl mx-auto mt-6 p-6 text-center" style={{ background: "rgba(160,144,114,0.07)", borderRadius: 16 }}>
@@ -460,7 +472,7 @@ export default function WholesalePage() {
                 {
                   icon: ICONS.truck,
                   title: "אספקה לפי כמות ומיתוג",
-                  desc: "מינימום 100 יחידות. מלאו טופס — ותקבלו הצעת מחיר תוך 24 שעות.",
+                  desc: "מינימום 30 יחידות. מלאו טופס — ותקבלו הצעת מחיר תוך 24 שעות.",
                   en: "Lead time by quantity & branding",
                 },
               ].map((item) => (
@@ -607,7 +619,7 @@ export default function WholesalePage() {
                 </p>
                 <div className="space-y-3 mb-10">
                   {[
-                    "מינימום 100 יחידות בלבד",
+                    "מינימום 30 יחידות בלבד",
                     "מיתוג האריזה הממותגת, המטען עצמו, או שניהם — בתוספת תשלום",
                     "זמין ב-USB-C ו-Lightning",
                     "אספקה לפי כמות ומיתוג",

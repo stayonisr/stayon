@@ -4,6 +4,14 @@ import { useState } from "react";
 
 const GOLD = "#CA8A04";
 
+export const TRACKS = [
+  "מכירה בחנות / קיוסק / דוכן",
+  "מתנה ממותגת לאירוע או כנס",
+  "מתנות לעובדים או ללקוחות",
+  "צרכים מבצעיים (יחידה, ארגון, מוסד)",
+  "אחר",
+] as const;
+
 export default function QuoteForm({ light = false }: { light?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -14,10 +22,11 @@ export default function QuoteForm({ light = false }: { light?: boolean }) {
     phone: "",
     email: "",
     quantity: "",
+    track: "",
     message: "",
   });
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
@@ -111,6 +120,20 @@ export default function QuoteForm({ light = false }: { light?: boolean }) {
             style={{ borderRadius: 0 }}
           />
         </div>
+      </div>
+      <div>
+        <label htmlFor="track" className={labelClass}>מה מתאים לכם?</label>
+        <select
+          id="track" name="track" required
+          value={form.track} onChange={handleChange}
+          className={inputClass}
+          style={{ borderRadius: 0 }}
+        >
+          <option value="" disabled>בחרו אפשרות</option>
+          {TRACKS.map((t) => (
+            <option key={t} value={t}>{t}</option>
+          ))}
+        </select>
       </div>
       <div>
         <label htmlFor="quantity" className={labelClass}>כמות משוערת</label>

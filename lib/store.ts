@@ -3,14 +3,27 @@
 // כל המחירים והפרטים העסקיים במקום אחד. לשינוי מחיר — לערוך כאן בלבד.
 // ─────────────────────────────────────────────────────────────────
 
-/** מארז קמעונאי */
-export const PACK = {
-  units: 4,
-  price: 100, // ₪ כולל מע״מ
-} as const;
+/** מארזים לצרכנים — המחירים כוללים מע״מ ומשלוח לנקודת חלוקה */
+export type PackId = "pack3" | "pack6";
 
-/** מכמה מארזים המשלוח חינם */
-export const FREE_SHIPPING_FROM_PACKS = 2;
+export const RETAIL_PACKS: {
+  id: PackId;
+  units: number;
+  price: number;
+  label: string;
+  tagline: string;
+  badge?: string;
+}[] = [
+  { id: "pack3", units: 3, price: 79, label: "מארז 3", tagline: "לתיק, לרכב ולבית" },
+  { id: "pack6", units: 6, price: 129, label: "מארז 6", tagline: "לכל המשפחה", badge: "הכי משתלם" },
+];
+
+export function getPack(id: string) {
+  return RETAIL_PACKS.find((p) => p.id === id);
+}
+
+/** כמה מארזים אפשר להזמין בהזמנה אחת (מעבר לזה — מחירי עסקים) */
+export const MAX_PACKS_PER_ORDER = 5;
 
 /** אפשרויות משלוח — לעדכן מחיר לאחר סגירה מול חברת השילוח */
 export type ShippingId = "pickup-point" | "courier" | "self";
@@ -26,14 +39,14 @@ export const SHIPPING: {
     id: "pickup-point",
     label: "איסוף מנקודת חלוקה",
     note: "לוקר או חנות קרובה אליכם",
-    price: 25,
+    price: 0,
     eta: "2-4 ימי עסקים",
   },
   {
     id: "courier",
     label: "שליח עד הבית",
     note: "מסירה לכתובת שתזינו",
-    price: 35,
+    price: 15,
     eta: "1-3 ימי עסקים",
   },
   {
@@ -47,6 +60,7 @@ export const SHIPPING: {
 
 /** מדרגות כמות לעסקים — המחירים כוללים מע״מ */
 export const BUSINESS_TIERS = [
+  { units: 30, price: 660 },
   { units: 100, price: 2000 },
   { units: 500, price: 9000 },
   { units: 1000, price: 17000 },
@@ -86,19 +100,15 @@ export const VAT_RATE = 0.18;
 
 // ── עזרי חישוב ───────────────────────────────────────────────────
 
-export function packsSubtotal(packs: number): number {
-  return packs * PACK.price;
+/** תוספת המשלוח (נקודת חלוקה כלולה במחיר המארז) */
+export function shippingPrice(shippingId: ShippingId): number {
+  return SHIPPING.find((s) => s.id === shippingId)?.price ?? 0;
 }
 
-export function shippingPrice(packs: number, shippingId: ShippingId): number {
-  const option = SHIPPING.find((s) => s.id === shippingId);
-  if (!option) return 0;
-  if (option.id === "self") return 0;
-  return packs >= FREE_SHIPPING_FROM_PACKS ? 0 : option.price;
-}
-
-export function orderTotal(packs: number, shippingId: ShippingId): number {
-  return packsSubtotal(packs) + shippingPrice(packs, shippingId);
+export function orderTotal(packId: PackId, qty: number, shippingId: ShippingId): number {
+  const pack = getPack(packId);
+  if (!pack) return 0;
+  return pack.price * qty + shippingPrice(shippingId);
 }
 
 export function formatILS(amount: number): string {

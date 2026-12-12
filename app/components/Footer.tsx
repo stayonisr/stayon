@@ -51,6 +51,7 @@ export default function Footer() {
               {[
                 { href: "/", label: "דף הבית" },
                 { href: "/product", label: "המוצר" },
+                { href: "/order", label: "הזמנה" },
                 { href: "/wholesale", label: "לעסקים / סיטונאות" },
               ].map((l) => (
                 <li key={l.href}>

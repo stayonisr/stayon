@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { PACK, SHIPPING, BUSINESS, formatILS, type ShippingId } from "@/lib/store";
+import { SHIPPING, BUSINESS, MAX_PACKS_PER_ORDER, getPack, formatILS, type ShippingId } from "@/lib/store";
 
 const TO = "hello@stayon.co.il";
 const FROM = "StayOn <noreply@stayon.co.il>";
@@ -26,14 +26,17 @@ export async function POST(request: Request) {
   }
 
   // ── ולידציה ──────────────────────────────────────────────────
-  const packs = Array.isArray(body.packs) ? (body.packs as unknown[]).map(Number) : [];
-  if (
-    packs.length === 0 ||
-    packs.length > 12 ||
-    packs.some((n) => !Number.isInteger(n) || n < 0 || n > PACK.units)
-  ) {
-    return Response.json({ ok: false, error: "invalid_packs" }, { status: 400 });
+  const pack = getPack(String(body.packId ?? ""));
+  const qty = Number(body.qty);
+  if (!pack || !Number.isInteger(qty) || qty < 1 || qty > MAX_PACKS_PER_ORDER) {
+    return Response.json({ ok: false, error: "invalid_pack" }, { status: 400 });
   }
+  const units = pack.units * qty;
+  const totalUsbC = Number(body.usbC);
+  if (!Number.isInteger(totalUsbC) || totalUsbC < 0 || totalUsbC > units) {
+    return Response.json({ ok: false, error: "invalid_connectors" }, { status: 400 });
+  }
+  const totalLightning = units - totalUsbC;
 
   const shippingId = String(body.shipping ?? "") as ShippingId;
   const shippingOption = SHIPPING.find((s) => s.id === shippingId);
@@ -60,21 +63,9 @@ export async function POST(request: Request) {
   }
 
   // ── חישוב מחדש בצד השרת (לא סומכים על המחיר מהדפדפן) ─────────
-  const packCount = packs.length;
-  const subtotal = packCount * PACK.price;
-  const shippingCost =
-    shippingOption.id === "self" || packCount >= 2 ? 0 : shippingOption.price;
+  const subtotal = pack.price * qty;
+  const shippingCost = shippingOption.price;
   const total = subtotal + shippingCost;
-
-  const totalUsbC = packs.reduce((sum, n) => sum + n, 0);
-  const totalLightning = packCount * PACK.units - totalUsbC;
-
-  const packRows = packs
-    .map(
-      (usbC, i) =>
-        `<tr><td style="padding:4px 14px 4px 0">מארז ${i + 1}</td><td>${usbC} × USB-C · ${PACK.units - usbC} × Lightning</td></tr>`
-    )
-    .join("");
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;direction:rtl;text-align:right;color:#0C0A09;line-height:1.7">
@@ -92,13 +83,10 @@ export async function POST(request: Request) {
       </table>
 
       <h3 style="margin:0 0 8px;font-size:15px;border-bottom:1px solid #e7e0d0;padding-bottom:4px">ההזמנה</h3>
-      <table style="border-collapse:collapse;font-size:15px;margin-bottom:12px">
-        ${packRows}
-      </table>
       <table style="border-collapse:collapse;font-size:15px;margin-bottom:20px">
-        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">סה״כ יחידות</td><td>${packCount * PACK.units} (${totalUsbC} USB-C · ${totalLightning} Lightning)</td></tr>
-        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">מארזים</td><td>${packCount} × ${formatILS(PACK.price)} = ${formatILS(subtotal)}</td></tr>
-        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">משלוח</td><td>${esc(shippingOption.label)} — ${shippingCost === 0 ? "חינם" : formatILS(shippingCost)}</td></tr>
+        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">סה״כ יחידות</td><td>${units} (${totalUsbC} USB-C · ${totalLightning} Lightning)</td></tr>
+        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">מארזים</td><td>${qty} × ${esc(pack.label)} (${formatILS(pack.price)}) = ${formatILS(subtotal)}</td></tr>
+        <tr><td style="padding:4px 14px 4px 0;font-weight:bold">משלוח</td><td>${esc(shippingOption.label)} — ${shippingCost === 0 ? "כלול" : formatILS(shippingCost)}</td></tr>
         <tr><td style="padding:8px 14px 4px 0;font-weight:bold;font-size:17px">סה״כ לתשלום</td><td style="padding-top:8px;font-weight:bold;font-size:17px">${formatILS(total)}</td></tr>
       </table>
 

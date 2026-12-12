@@ -1,5 +1,5 @@
 import { LegalPage, H2, P, UL } from "../components/LegalPage";
-import { PACK, FREE_SHIPPING_FROM_PACKS, BUSINESS, formatILS } from "@/lib/store";
+import { RETAIL_PACKS, SHIPPING, BUSINESS, formatILS } from "@/lib/store";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function TermsPage() {
       <H2>3. מחירים ותשלום</H2>
       <UL
         items={[
-          <>מארז בן {PACK.units} יחידות נמכר במחיר {formatILS(PACK.price)}, כולל מע״מ כחוק.</>,
+          <>{RETAIL_PACKS.map((p) => `${p.label} (${p.units} יחידות) — ${formatILS(p.price)}`).join(" · ")}. המחירים כוללים מע״מ כחוק.</>,
           "המחירים באתר נקובים בשקלים חדשים וכוללים מע״מ, אלא אם צוין אחרת.",
           "החברה רשאית לעדכן מחירים בכל עת. המחיר המחייב הוא זה שהוצג במועד אישור ההזמנה.",
           "חשבונית מס נשלחת ללקוח בדואר אלקטרוני לאחר השלמת התשלום.",
@@ -47,7 +47,7 @@ export default function TermsPage() {
       <UL
         items={[
           "המשלוחים מבוצעים לכל רחבי הארץ באמצעות שירותי שילוח או דואר ישראל, בהתאם לאפשרות שנבחרה.",
-          <>ברכישת {FREE_SHIPPING_FROM_PACKS} מארזים ומעלה — המשלוח ללא עלות.</>,
+          <>משלוח לנקודת חלוקה כלול במחיר המארז. משלוח בשליח עד הבית בתוספת {formatILS(SHIPPING.find((s) => s.id === "courier")?.price ?? 0)}.</>,
           <>ניתן לתאם איסוף עצמי מ{BUSINESS.address} בתיאום מראש, ללא עלות.</>,
           "זמני האספקה המצוינים באתר הם הערכה בימי עסקים ואינם כוללים ימי שישי, שבת וחגים.",
           "עיכובים הנובעים מחברת השילוח, מכתובת שגויה או מכוח עליון אינם באחריות החברה.",
