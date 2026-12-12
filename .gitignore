@@ -42,3 +42,9 @@ next-env.d.ts
 
 .vercel
 .env*.local
+
+# marketing asset bundle (regenerate from public/ when needed)
+STAYON-MARKETING-ASSETS.zip
+
+# Word lock/temp files
+~$*
