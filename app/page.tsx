@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import Faq from "./components/Faq";
 import { AnimateIn, StaggerContainer, StaggerItem, HoverCard, GoldLine } from "./components/AnimateIn";
-import { Marquee } from "./components/Marquee";
 import { HomeGSAP } from "./components/HomeGSAP";
-import { ProductGallery } from "./components/ProductGallery";
 import ChargeAnimation from "./components/ChargeAnimation";
 import { BUSINESS_TIERS, LOWEST_UNIT_PRICE, BRANDING_PER_UNIT, RETAIL_PACKS, formatILS } from "@/lib/store";
 
@@ -113,7 +112,7 @@ export default function HomePage() {
                 </AnimateIn>
 
                 <AnimateIn variant="fadeUp" delay={0.22}>
-                  <p className="text-stone-600 font-bold leading-relaxed mb-10" style={{ fontSize: "1.15rem" }}>
+                  <p className="text-stone-600 font-bold leading-relaxed mb-7" style={{ fontSize: "1.15rem" }}>
                     פתרון טעינת חירום קטן, יפה ונגיש — <span className="gold-text">שקונים בדיוק כשנתקעים.</span>
                   </p>
                 </AnimateIn>
@@ -155,39 +154,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── MARQUEE BAND ────────────────────────────────────────────── */}
-        <div className="py-5 overflow-hidden" style={{ background: "#0C0A09", borderTop: "1px solid rgba(160,144,114,0.2)", borderBottom: "1px solid rgba(160,144,114,0.2)" }}>
-          <Marquee
-            items={["Stay Connected", "USB-C ו-Lightning", "2,500 mAh", "Pocket Size", "Emergency Power", "Stay Powered", "Ultra Lightweight", "מוכן לשימוש", "פתרון טעינה מיידי"]}
-            speed={28} separator="·"
-            className="text-sm font-black tracking-[0.2em] uppercase"
-            style={{ color: GOLD }}
-          />
-        </div>
-
-        {/* ── STATS BAR ───────────────────────────────────────────────── */}
-        <section className="py-14 px-5 section-wash" style={{ borderBottom: "1px solid rgba(160,144,114,0.12)" }}>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              {[
-                { num: 2500, suffix: "",  label: "mAh · קיבולת סוללה" },
-                { num: 10,   suffix: "W", label: "הספק טעינה" },
-                { num: 2,    suffix: "",  label: "דגמים: USB-C ו־Lightning" },
-                { num: 0,    suffix: "",  label: "כבלים נדרשים" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div className="font-black leading-none mb-2 gold-text" style={{ fontSize: "clamp(2.4rem, 6vw, 3.5rem)", letterSpacing: "-0.03em" }}>
-                    <span data-count={s.num}>{s.num.toLocaleString("en-US")}</span>{s.suffix}
-                  </div>
-                  <div className="text-stone-500 text-xs font-bold tracking-wide uppercase">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── THE MOMENT ─────────────────────────────────────────────── */}
-        <section className="section-cream py-10 md:py-24 px-5" style={{ borderTop: "1px solid rgba(160,144,114,0.15)" }}>
+        <section className="section-cream py-10 md:py-20 px-5" style={{ borderTop: "1px solid rgba(160,144,114,0.15)" }}>
           <div className="max-w-5xl mx-auto">
             <div className="grid md:grid-cols-2 gap-14 items-center">
               <AnimateIn variant="fadeIn" className="relative order-2 md:order-1">
@@ -219,204 +187,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── WHY STAYON ──────────────────────────────────────────────── */}
-        <section className="py-10 md:py-24 px-5 bg-white" style={{ borderTop: "1px solid rgba(160,144,114,0.12)" }}>
-          <div className="max-w-5xl mx-auto">
-            <AnimateIn variant="fadeUp" className="text-center mb-14">
-              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>Why StayOn</p>
-              <h2 className="text-[#0C0A09] mb-5" style={{ fontSize: "clamp(1.7rem, 3.6vw, 2.7rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-                לא תמיד יש שקע. לא תמיד יש כבל.<br />
-                <span className="gold-text">ולא תמיד המטען הנייד טעון.</span>
-              </h2>
-              <p className="text-stone-600 font-bold leading-relaxed max-w-2xl mx-auto">
-                StayOn נועד לרגעים שבהם צריך פתרון עכשיו — כשאתם בים, באירוע, בטיול, בטיסה, במסעדה, בצבא או באתר עבודה, והטלפון כמעט נגמר.
-              </p>
-            </AnimateIn>
-
-            <StaggerContainer className="grid grid-cols-2 md:grid-cols-3 gap-4" staggerDelay={0.08}>
-              {[
-                { icon: ICONS.unplug,  title: "בלי כבל",                 desc: "מתחבר ישירות לטלפון — USB-C או Lightning." },
-                { icon: ICONS.bolt,    title: "בלי שקע קרוב",            desc: "פתרון חירום למצבים שבהם החשמל לא נגיש." },
-                { icon: ICONS.bag,     title: "בלי לסחוב מטען נייד",     desc: "קטן, קל ונוח יותר ממטען נייד רגיל." },
-                { icon: ICONS.battery, title: "אין צורך להטעין מראש", desc: "מטען נייד צריך לזכור לקחת ולהטעין מראש. StayOn מוכן לשימוש — נועד בדיוק לרגעים שבהם נתקעים בלי פתרון." },
-                { icon: ICONS.check,   title: "מחיר נגיש",               desc: "פתרון קטן שמתאים לקנייה מהירה ברגע האמת." },
-                { icon: ICONS.recycle, title: "נראה טוב",                desc: "עיצוב לבן־זהב נקי, כמו אקססורי פרימיום." },
-              ].map((c) => (
-                <StaggerItem key={c.title}>
-                  <HoverCard className="p-6 bg-white h-full" style={{ border: "1px solid rgba(160,144,114,0.2)", boxShadow: "0 2px 14px rgba(160,144,114,0.05)" } as React.CSSProperties}>
-                    <div className="mb-3" style={{ color: GOLD }}>
-                      <Icon d={c.icon} className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-[#0C0A09] font-black text-base mb-1">{c.title}</h3>
-                    <p className="text-stone-500 text-sm font-semibold leading-relaxed">{c.desc}</p>
-                  </HoverCard>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-        </section>
-
-        {/* ── HOW IT WORKS ────────────────────────────────────────────── */}
-        <section className="py-10 md:py-24 px-5 section-wash">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-              <AnimateIn variant="fadeUp">
-                <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>How It Works</p>
-                <h2 className="text-[#0C0A09]" style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-                  ארבעה צעדים. <span className="gold-text">פשוט וברור.</span>
-                </h2>
-              </AnimateIn>
-            </div>
-
-            <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-6" staggerDelay={0.12}>
-              {[
-                { num: "1", he: "פתחו", en: "Open", icon: ICONS.bag,     desc: "חלצו מהאריזה — מוכן לשימוש מיידי" },
-                { num: "2", he: "חברו", en: "Plug In", icon: ICONS.bolt, desc: "חיבור ישיר לטלפון — אפס מאמץ" },
-                { num: "3", he: "הטעינו", en: "Charge", icon: ICONS.check, desc: "הטלפון מתחיל לטעון תוך שניות" },
-                { num: "4", he: "מחזרו", en: "Recycle", icon: ICONS.recycle, desc: "בסיום השימוש — לפח סוללות ייעודי. Li-ion." },
-              ].map((step) => (
-                <StaggerItem key={step.num}>
-                  <HoverCard
-                    className="relative flex flex-col items-center text-center p-6 h-full"
-                    style={{ background: "white", border: "1px solid rgba(160,144,114,0.2)", boxShadow: "0 2px 16px rgba(160,144,114,0.05)" } as React.CSSProperties}
-                  >
-                    <div className="absolute -top-4 right-4 w-8 h-8 flex items-center justify-center text-sm font-black text-white" style={{ background: GOLD }}>
-                      {step.num}
-                    </div>
-                    <div className="mb-4 mt-2" style={{ color: GOLD }}>
-                      <Icon d={step.icon} className="w-9 h-9" />
-                    </div>
-                    <p className="text-[#0C0A09] font-black text-lg mb-1">{step.he}</p>
-                    <p className="text-stone-400 text-xs font-bold uppercase tracking-wider mb-2">{step.en}</p>
-                    <p className="text-stone-500 text-xs font-semibold leading-relaxed">{step.desc}</p>
-                  </HoverCard>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-        </section>
-
-        {/* ── ANGLES GALLERY ──────────────────────────────────────────── */}
-        <section className="py-10 md:py-24 px-5 section-cream">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-14 items-start">
-              <AnimateIn variant="fadeIn" delay={0.1}>
-                <ProductGallery
-                  objectFit="contain" aspectRatio="4/3" thumbSize={56}
-                  images={[
-                    { src: "/photos/box-front.png", alt: "StayOn — המוצר באריזת הקרטון" },
-                    { src: "/photos/chargers-duo-stacked.png", alt: "StayOn — זמין ב-USB-C וב-Lightning" },
-                    { src: "/renders/1.png", alt: "StayOn — חזית" },
-                    { src: "/renders/2.png", alt: "StayOn — חזית עם ברנדינג" },
-                    { src: "/renders/3.png", alt: "StayOn — זווית 3/4" },
-                    { src: "/renders/4.png", alt: "StayOn — זווית אנכית" },
-                    { src: "/renders/5.png", alt: "StayOn — זווית נמוכה" },
-                    { src: "/renders/6.png", alt: "StayOn — גב" },
-                  ]}
-                />
-              </AnimateIn>
-
-              <div className="flex flex-col justify-center">
-                <AnimateIn variant="fadeUp">
-                  <p className="text-xs font-black tracking-[0.35em] uppercase mb-4" style={{ color: GOLD }}>Design</p>
-                  <h2 className="text-[#0C0A09] mb-5" style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-                    יפה כמו תכשיט.<br />
-                    <span className="gold-shimmer">חזק כשבאמת צריך.</span>
-                  </h2>
-                  <p className="text-stone-600 font-bold leading-relaxed mb-10">
-                    עיצוב שקט ומדויק — קצוות עגולות, גוף לבן נקי, חיבור (USB-C או Lightning) שנראה כאילו <span style={{ color: GOLD, fontWeight: 800 }}>גדל מהמוצר עצמו.</span> מכל זווית שתסתכל — StayOn נראה כמו שייך לכיס שלך.
-                  </p>
-                </AnimateIn>
-
-                <StaggerContainer className="flex flex-col gap-5" staggerDelay={0.1} containerDelay={0.15}>
-                  {[
-                    { title: "עיצוב ללא פשרות", body: "הגוף העגול נועד לשכב בנוחות בכיס. כל קצה מוחלק. כל מימד מחושב." },
-                    { title: "חיבור שנבנה פנימה", body: "זמין ב-USB-C ו-Lightning לפי הדגם. אין כבל שמחפשים. אין מתאם שנשכח. פשוט הופכים ומחברים." },
-                    { title: "הלוגו שלך. אותה איכות.", body: "כל עסק יכול להזמין ממותג — אותו ייצור, אותו גימור, הסיפור שלך." },
-                  ].map((c) => (
-                    <StaggerItem key={c.title}>
-                      <div className="flex gap-4 items-start">
-                        <div className="w-0.5 shrink-0 self-stretch mt-1" style={{ background: GOLD }} />
-                        <div>
-                          <h3 className="text-[#0C0A09] font-black text-sm mb-1">{c.title}</h3>
-                          <p className="text-stone-500 text-sm font-semibold leading-relaxed">{c.body}</p>
-                        </div>
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerContainer>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── USE CASES ───────────────────────────────────────────────── */}
-        <section className="py-10 md:py-24 px-5 section-wash">
-          <div className="max-w-5xl mx-auto">
-            <AnimateIn variant="fadeUp" className="text-center mb-14">
-              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>When You Need It</p>
-              <h2 className="text-[#0C0A09]" style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-מתי StayOn <span className="gold-text">מציל את הרגע</span>?
-              </h2>
-            </AnimateIn>
-
-            <StaggerContainer className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" staggerDelay={0.08}>
-              {[
-                { icon: ICONS.music,      title: "אירועים ומסיבות",   desc: "כשהטלפון על אחוזים אחרונים ועדיין צריך מצלמה, וואטסאפ, מונית, תשלום או קשר עם חברים" },
-                { icon: ICONS.map,        title: "ים וחוף",           desc: "כשאין שקע קרוב, אין כבל, ואתם עדיין רוצים מוזיקה, תמונות ולהישאר זמינים" },
-                { icon: ICONS.unplug,     title: "טיולים ושטח",       desc: "כשאתם רחוקים מחשמל וצריכים ניווט, קשר, תמונות ועדכונים" },
-                { icon: ICONS.plane,      title: "טיסות ונסיעות",     desc: "כשאתם בדרכים, בשדה תעופה, ברכבת, באוטובוס או בהמתנה ארוכה" },
-                { icon: ICONS.bolt,       title: "צבא",               desc: "כשאין חשמל נגיש אבל הטלפון עדיין חשוב לתקשורת, ניווט ועדכונים" },
-                { icon: ICONS.building,   title: "מסעדות ובתי קפה",   desc: "כשאין מקום נוח להטעין, או שלא רוצים להשאיר את הטלפון רחוק מהשולחן" },
-                { icon: ICONS.bag,        title: "קבלנים ואנשי מקצוע", desc: "כשנמצאים באתר עבודה והטלפון חייב להישאר לידכם לשיחות, תמונות, ניווט ותיאומים" },
-                { icon: ICONS.battery,    title: "קניות וקניונים",     desc: "ניווט בין חנויות, תשלומים דיגיטליים ושיחות — והסוללה נגמרת באמצע היום" },
-                { icon: ICONS.graduation, title: "סטודנטים וקמפוס",    desc: "יום ארוך מחוץ לבית, הרצאות וספרייה — בלי שקע פנוי בהישג יד" },
-              ].map((u) => (
-                <StaggerItem key={u.title} className="snap-center shrink-0 w-[78%] sm:w-[44%] md:w-auto">
-                  <HoverCard className="p-6 bg-white h-full" style={{ border: "1px solid rgba(160,144,114,0.2)", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" } as React.CSSProperties}>
-                    <div className="mb-3" style={{ color: GOLD }}>
-                      <Icon d={u.icon} className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-[#0C0A09] font-black text-base mb-1">{u.title}</h3>
-                    <p className="text-stone-500 text-sm font-semibold leading-relaxed">{u.desc}</p>
-                  </HoverCard>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-        </section>
-
-        {/* ── NOT A POWER BANK ────────────────────────────────────────── */}
-        <section className="py-10 md:py-24 px-5 bg-white" style={{ borderTop: "1px solid rgba(160,144,114,0.12)" }}>
-          <div className="max-w-3xl mx-auto text-center">
-            <AnimateIn variant="fadeUp">
-              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>Not a Power Bank</p>
-              <h2 className="text-[#0C0A09] leading-tight mb-6" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
-                לא מטען נייד.<br />
-                <span className="gold-shimmer">פתרון חירום כשנתקעים.</span>
-              </h2>
-              <p className="text-stone-600 text-lg font-bold leading-relaxed mb-4">
-                מטען נייד רגיל יכול להיות יקר, גדול ומסורבל. צריך לזכור לקחת אותו, להטעין אותו מראש, ולעיתים גם להביא כבל. הרבה פעמים הוא נשאר בבית — או שהוא בעצמו לא טעון.
-              </p>
-              <p className="text-stone-500 font-semibold leading-relaxed mb-8">
-                StayOn נועד לרגעים אחרים: כשאין כבל, אין שקע קרוב, ואין זמן להתעסק. קונים, מחברים וממשיכים.
-              </p>
-            </AnimateIn>
-            <AnimateIn variant="fadeUp" delay={0.15}>
-              <div className="p-6 md:p-7 mx-auto max-w-2xl" style={{ background: "rgba(160,144,114,0.07)", borderInlineStart: `4px solid ${GOLD}` }}>
-                <p className="text-[#0C0A09] font-black text-base md:text-lg leading-relaxed">
-                  StayOn לא מחליף מטען נייד — הוא <span style={{ color: GOLD }}>מציל את הרגע</span> שבו המטען הנייד לא איתך, לא טעון, או פשוט לא מספיק נוח.
-                </p>
-              </div>
-            </AnimateIn>
-          </div>
-        </section>
-
         {/* ── BUY — retail / bulk chooser ─────────────────────────────── */}
-        <section className="py-16 md:py-24 px-5 section-cream" style={{ borderTop: "1px solid rgba(160,144,114,0.15)" }}>
+        <section className="py-12 md:py-20 px-5 bg-white" style={{ borderTop: "1px solid rgba(160,144,114,0.15)" }}>
           <div className="max-w-5xl mx-auto">
             <AnimateIn variant="fadeUp" className="text-center mb-12">
-              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>For Business</p>
+              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>Choose Your StayOn</p>
               <h2 className="text-[#0C0A09] mb-4" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
                 לבית, לעסק <span className="gold-text">או למתג?</span>
               </h2>
@@ -512,6 +287,82 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ── HOW IT WORKS (merged why / how / not-a-power-bank) ──────── */}
+        <section className="py-12 md:py-20 px-5 section-wash">
+          <div className="max-w-4xl mx-auto">
+            <AnimateIn variant="fadeUp" className="text-center mb-10">
+              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>How It Works</p>
+              <h2 className="text-[#0C0A09]" style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
+                פותחים. מחברים. <span className="gold-text">ממשיכים.</span>
+              </h2>
+            </AnimateIn>
+
+            <StaggerContainer className="grid md:grid-cols-3 gap-4" staggerDelay={0.1}>
+              {[
+                { num: "1", icon: ICONS.battery, title: "מגיע טעון", desc: "לא צריך לזכור להטעין מראש. פותחים את האריזה — והוא מוכן." },
+                { num: "2", icon: ICONS.unplug, title: "מתחבר ישירות", desc: "USB-C או Lightning מובנה. בלי כבל, בלי שקע, הטלפון נשאר ביד." },
+                { num: "3", icon: ICONS.recycle, title: "בסוף — למחזור", desc: "מטען חירום חד-פעמי. אחרי השימוש — לפח סוללות ייעודי." },
+              ].map((step) => (
+                <StaggerItem key={step.num}>
+                  <div className="flex md:flex-col items-start md:items-center gap-4 md:text-center p-5 md:p-6 bg-white h-full" style={{ border: "1px solid rgba(160,144,114,0.2)" }}>
+                    <div className="shrink-0 w-11 h-11 flex items-center justify-center text-white" style={{ background: GOLD }}>
+                      <Icon d={step.icon} className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#0C0A09] font-black text-lg mb-1">{step.title}</h3>
+                      <p className="text-stone-500 text-sm font-semibold leading-relaxed">{step.desc}</p>
+                    </div>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+
+            <AnimateIn variant="fadeUp" delay={0.15}>
+              <div className="mt-6 p-5 md:p-6 text-center" style={{ background: "rgba(160,144,114,0.08)", borderInlineStart: `4px solid ${GOLD}` }}>
+                <p className="text-[#0C0A09] font-black text-base md:text-lg leading-relaxed">
+                  זה לא מטען נייד — זה מה <span style={{ color: GOLD }}>שמציל אותך</span> כשהמטען הנייד נשאר בבית, לא טעון, או בלי כבל.
+                </p>
+              </div>
+            </AnimateIn>
+          </div>
+        </section>
+
+        {/* ── USE CASES ───────────────────────────────────────────────── */}
+        <section className="py-12 md:py-20 px-5 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <AnimateIn variant="fadeUp" className="text-center mb-14">
+              <p className="text-xs font-black tracking-[0.3em] uppercase mb-4" style={{ color: GOLD }}>When You Need It</p>
+              <h2 className="text-[#0C0A09]" style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 900, letterSpacing: "-0.025em" }}>
+מתי StayOn <span className="gold-text">מציל את הרגע</span>?
+              </h2>
+            </AnimateIn>
+
+            <StaggerContainer className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" staggerDelay={0.08}>
+              {[
+                { icon: ICONS.music,      title: "אירועים ומסיבות",   desc: "כשהטלפון על אחוזים אחרונים ועדיין צריך מצלמה, וואטסאפ, מונית, תשלום או קשר עם חברים" },
+                { icon: ICONS.unplug,     title: "טיולים ושטח",       desc: "כשאתם רחוקים מחשמל וצריכים ניווט, קשר, תמונות ועדכונים" },
+                { icon: ICONS.plane,      title: "טיסות ונסיעות",     desc: "כשאתם בדרכים, בשדה תעופה, ברכבת, באוטובוס או בהמתנה ארוכה" },
+                { icon: ICONS.bolt,       title: "צבא",               desc: "כשאין חשמל נגיש אבל הטלפון עדיין חשוב לתקשורת, ניווט ועדכונים" },
+                { icon: ICONS.bag,        title: "קבלנים ואנשי מקצוע", desc: "כשנמצאים באתר עבודה והטלפון חייב להישאר לידכם לשיחות, תמונות, ניווט ותיאומים" },
+                { icon: ICONS.graduation, title: "סטודנטים וקמפוס",    desc: "יום ארוך מחוץ לבית, הרצאות וספרייה — בלי שקע פנוי בהישג יד" },
+              ].map((u) => (
+                <StaggerItem key={u.title} className="snap-center shrink-0 w-[78%] sm:w-[44%] md:w-auto">
+                  <HoverCard className="p-6 bg-white h-full" style={{ border: "1px solid rgba(160,144,114,0.2)", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" } as React.CSSProperties}>
+                    <div className="mb-3" style={{ color: GOLD }}>
+                      <Icon d={u.icon} className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-[#0C0A09] font-black text-base mb-1">{u.title}</h3>
+                    <p className="text-stone-500 text-sm font-semibold leading-relaxed">{u.desc}</p>
+                  </HoverCard>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+
+        {/* ── FAQ ─────────────────────────────────────────────────────── */}
+        <Faq />
 
         {/* ── FINAL CTA ───────────────────────────────────────────────── */}
         <section className="py-16 md:py-28 px-5 text-center section-cream" style={{ borderTop: "3px solid #a09072" }}>
